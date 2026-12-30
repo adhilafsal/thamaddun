@@ -216,6 +216,95 @@ button:disabled{opacity:.42;cursor:not-allowed;box-shadow:none;transform:none}
   .dot.review:hover:not(:disabled){background:#ffd98e;color:#4f3506}
 }
 
+/* Answer Review (post-submission breakdown) */
+.review-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.review-stat{
+  border-radius:13px;padding:14px 16px;border:1.5px solid var(--line);background:#f8fafc;
+  display:flex;flex-direction:column;align-items:flex-start;gap:2px;cursor:pointer;text-align:left;
+  width:100%;font-family:inherit;color:inherit;
+  transition:transform .2s var(--ease),box-shadow .2s var(--ease),border-color .2s var(--ease);
+}
+@media(hover:hover) and (pointer:fine){
+  .review-stat:hover{transform:translateY(-3px);box-shadow:0 10px 20px rgba(19,43,74,.11)}
+  .review-stat.is-correct:hover{background:#dcfce7;border-color:#6ee7b7}
+  .review-stat.is-wrong:hover{background:#fee2e2;border-color:#fca5a5}
+  .review-stat.is-unanswered:hover{background:#fef3c7;border-color:#fcd34d}
+}
+.review-summary-line{
+  margin-top:10px;padding:9px 12px;border-radius:10px;font-size:13px;font-weight:650;
+  display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;
+}
+.review-summary-line.correct{background:#ecfdf5;color:#0f5c3f;border:1px solid #a7f3d0}
+.review-summary-line.wrong{background:#fef2f2;color:#991b1b;border:1px solid #fecaca}
+.review-summary-line.unanswered{background:#fffbeb;color:#92400e;border:1px solid #fde68a}
+.review-stat .num{font-size:clamp(24px,4vw,32px);font-weight:850;line-height:1.1}
+.review-stat .lbl{font-size:12.5px;font-weight:650;color:var(--muted)}
+.review-stat.is-correct{background:#ecfdf5;border-color:#a7f3d0}
+.review-stat.is-correct .num{color:var(--green)}
+.review-stat.is-wrong{background:#fef2f2;border-color:#fecaca}
+.review-stat.is-wrong .num{color:var(--red)}
+.review-stat.is-unanswered{background:#fffbeb;border-color:#fde68a}
+.review-stat.is-unanswered .num{color:#b45309}
+.review-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:14px 0 12px}
+.filter-group{display:flex;flex-wrap:wrap;gap:8px}
+.filter-btn{
+  min-height:38px;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:700;
+  background:#eef2f7;color:#26384d;border:1.5px solid transparent;
+}
+.filter-btn.active{background:var(--navy);color:#fff;box-shadow:0 6px 14px rgba(19,43,74,.2)}
+.filter-btn[data-filter="correct"].active{background:var(--green);color:#fff;box-shadow:0 6px 14px rgba(22,132,91,.24)}
+.filter-btn[data-filter="wrong"].active{background:var(--red);color:#fff;box-shadow:0 6px 14px rgba(180,35,24,.24)}
+.filter-btn[data-filter="unanswered"].active{background:#b45309;color:#fff;box-shadow:0 6px 14px rgba(180,83,9,.24)}
+@media(hover:hover) and (pointer:fine){
+  .filter-btn:hover:not(:disabled):not(.active){background:#dfe8f3;color:#142336;box-shadow:0 6px 14px rgba(22,43,68,.12)}
+}
+.review-search{max-width:280px;min-height:40px;padding:9px 13px;font-size:14px}
+.review-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:10px 0 14px}
+.review-list{display:grid;gap:12px}
+#reviewCard{scroll-margin-top:calc(var(--hdr-h) + 12px)}
+.review-item{
+  border:1.5px solid var(--line);border-left:5px solid var(--line);border-radius:14px;
+  padding:15px 16px;background:#fff;
+  transition:box-shadow .2s var(--ease),border-color .2s var(--ease);
+}
+.review-item.status-correct{border-left-color:var(--green);background:#fcfffd}
+.review-item.status-wrong{border-left-color:var(--red);background:#fffcfc}
+.review-item.status-unanswered{border-left-color:#d97706;background:#fffdf7}
+@media(hover:hover) and (pointer:fine){
+  .review-item:hover{box-shadow:0 10px 22px rgba(19,43,74,.09)}
+}
+.review-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.review-qnum{font-size:12px;font-weight:800;letter-spacing:.04em;color:var(--muted);text-transform:uppercase}
+.review-badge{
+  display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;
+  font-size:12px;font-weight:750;
+}
+.review-badge.correct{background:#dcfce7;color:#116446}
+.review-badge.wrong{background:#fee2e2;color:#991b1b}
+.review-badge.unanswered{background:#fef3c7;color:#92400e}
+.review-qtext{font-weight:700;font-size:clamp(15px,1.8vw,17px);line-height:1.45;color:#122133;margin-bottom:12px}
+.review-options{display:grid;gap:7px}
+.review-opt{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
+  padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:#f9fbfd;
+  font-size:14px;line-height:1.4;
+}
+.review-opt-main{display:flex;align-items:flex-start;gap:10px;min-width:0}
+.review-opt .letter{width:26px;height:26px;flex:0 0 26px;font-size:12px;border-radius:7px}
+.review-opt.is-correct-opt{background:#ecfdf5;border-color:#6ee7b7;color:#0c4d35;font-weight:600}
+.review-opt.is-correct-opt .letter{background:var(--green);color:#fff}
+.review-opt.is-wrong-opt{background:#fef2f2;border-color:#fca5a5;color:#7f1d1d;font-weight:600}
+.review-opt.is-wrong-opt .letter{background:var(--red);color:#fff}
+.opt-tag{
+  font-size:11.5px;font-weight:750;white-space:nowrap;flex-shrink:0;
+  padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.85);
+}
+.review-opt.is-correct-opt .opt-tag{color:#0f5c3f}
+.review-opt.is-wrong-opt .opt-tag{color:#991b1b}
+.review-pager{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.review-empty{text-align:center;color:var(--muted);padding:28px 14px;border:1.5px dashed var(--line);border-radius:12px;background:#f8fafc}
+.table-action-btn{min-height:34px;padding:6px 12px;font-size:12.5px;border-radius:8px;white-space:nowrap}
+
 /* Results & Teacher table with sticky header and hover rows */
 .result-score{font-size:clamp(40px,7vw,56px);font-weight:850;color:var(--navy);line-height:1.1}
 .tablewrap{
@@ -293,6 +382,9 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px 16px max
   .head-actions{width:100%}
   .head-actions button{width:100%}
   .formgrid{grid-template-columns:1fr}
+  .review-stats{grid-template-columns:1fr}
+  .review-search{max-width:100%}
+  .review-opt{flex-direction:column;gap:6px}
   .navrow{flex-direction:column;align-items:stretch}
   .navright{width:100%}
   .navright button{flex:1}
@@ -317,7 +409,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px 16px max
   .reveal{opacity:1!important;transform:none!important}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
 }
-@media print{header,.head-actions,button,.fab-top,.sticky-quiz-bar,.floating-dock,#scrollProgress,.bg-orb{display:none!important}body{background:white}.card{box-shadow:none;border:0}.tablewrap{max-height:none;overflow:visible}}
+@media print{header,.head-actions,button,.fab-top,.sticky-quiz-bar,.floating-dock,#scrollProgress,.bg-orb,.review-toolbar,.review-pager,#reviewShowAllBtn{display:none!important}body{background:white}.card{box-shadow:none;border:0}.tablewrap{max-height:none;overflow:visible}.review-item{break-inside:avoid;content-visibility:visible}}
 </style>
 </head>
 <body>
@@ -325,7 +417,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px 16px max
 <div class="bg-orb orb-1" aria-hidden="true"></div>
 <div class="bg-orb orb-2" aria-hidden="true"></div>
 <div class="bg-orb orb-3" aria-hidden="true"></div>
-<header id="siteHeader"><div class="headrow"><div><div class="brand">Competitive Examination Assessment Series</div><h1>Islamic History Quiz</h1><p class="sub">Senior Secondary Final Year • 500 Multiple Choice Questions</p></div><div class="head-actions"><button class="secondary" id="teacherOpen">Teacher dashboard</button></div></div></header>
+<header id="siteHeader"><div class="headrow"><div><div class="brand">Competitive Examination Assessment Series</div><h1>Islamic History Quiz</h1><p class="sub">Senior Secondary Final Year • 500 Multiple Choice Questions</p></div></div></header>
 <main>
 <section id="login" class="card">
 <h2>Student entry</h2><p class="muted">Enter your details to begin the quiz (no entry limits or restrictions).</p>
@@ -347,15 +439,56 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px 16px max
 <div class="navrow"><span class="small">Green = answered · Amber = marked for review</span><button class="gold" id="submitBtn">Submit quiz</button></div>
 </div>
 </section>
-<section id="finished" class="card hidden">
-<h2>Quiz submitted</h2><p class="muted" id="finishedWho"></p><div class="result-score" id="score"></div><p id="scoreLine"></p><p class="muted">Your response has been saved on this device. Please inform your teacher.</p><button id="backHome" class="secondary">Back to student entry</button>
+<section id="finished" class="hidden">
+<div class="card">
+<h2 id="finishedTitle">Quiz submitted</h2><p class="muted" id="finishedWho"></p><div class="result-score" id="score"></div><p id="scoreLine"></p>
+<div class="review-stats">
+  <button type="button" class="review-stat is-correct" data-jump-filter="correct"><span class="num" id="statCorrect">0</span><span class="lbl">✓ Correct — click to view</span></button>
+  <button type="button" class="review-stat is-wrong" data-jump-filter="wrong"><span class="num" id="statWrong">0</span><span class="lbl">✗ Incorrect — click to view</span></button>
+  <button type="button" class="review-stat is-unanswered" data-jump-filter="unanswered"><span class="num" id="statUnanswered">0</span><span class="lbl">— Unanswered — click to view</span></button>
+</div>
+<p class="muted" id="finishedNote">Your response has been saved on this device. Please inform your teacher.</p>
+<div class="navrow" style="margin-top:14px">
+  <div class="navright">
+    <button id="backHome" class="secondary">Back to student entry</button>
+    <button id="backToTeacher" class="secondary hidden">← Back to teacher dashboard</button>
+  </div>
+  <div class="navright">
+    <button id="jumpReviewBtn" type="button">View answer review ↓</button>
+    <button id="printReviewBtn" class="secondary">Print review</button>
+  </div>
+</div>
+</div>
+<div class="card" id="reviewCard">
+  <h2 style="margin-bottom:4px">Answer review</h2>
+  <p class="muted" style="margin:0 0 8px">See which questions you got right, which were incorrect, and the correct answer for each.</p>
+  <div class="review-toolbar">
+    <div class="filter-group" id="reviewFilters" role="group" aria-label="Filter answers">
+      <button type="button" class="filter-btn active" data-filter="all">All</button>
+      <button type="button" class="filter-btn" data-filter="correct">✓ Correct</button>
+      <button type="button" class="filter-btn" data-filter="wrong">✗ Incorrect</button>
+      <button type="button" class="filter-btn" data-filter="unanswered">— Unanswered</button>
+    </div>
+    <input id="reviewSearch" class="review-search" type="search" placeholder="Search question or #..." aria-label="Search review questions">
+  </div>
+  <div class="review-meta">
+    <span class="small" id="reviewShowing"></span>
+    <button type="button" id="reviewShowAllBtn" class="secondary" style="min-height:36px;padding:6px 12px;font-size:12.5px">Show all</button>
+  </div>
+  <div class="review-list" id="reviewList"></div>
+  <div class="review-pager" id="reviewPager">
+    <button type="button" class="secondary" id="reviewPrevPage">← Previous page</button>
+    <span class="small" id="reviewPageInfo"></span>
+    <button type="button" class="secondary" id="reviewNextPage">Next page →</button>
+  </div>
+</div>
 </section>
 <section id="teacher" class="card hidden">
 <div class="stats"><div><h2>Teacher dashboard</h2><p class="muted">Results recorded on this browser/device.</p></div><button class="secondary" id="teacherClose">Close</button></div>
 <div id="teacherData">
 <div class="formgrid"><div class="card stat-card"><div class="small">Completed attempts</div><div class="result-score" style="font-size:34px" id="completedCount">0</div></div><div class="card stat-card"><div class="small">Student capacity</div><div class="result-score" style="font-size:34px">Unlimited</div></div></div>
 <div class="navrow"><button id="exportBtn">Download results CSV</button><button class="secondary" id="exportDetailBtn">Download detailed responses</button><button class="danger" id="resetBtn">Reset all records</button></div>
-<div class="tablewrap" style="margin-top:18px"><table><thead><tr><th>#</th><th>Student</th><th>Admission No.</th><th>Score</th><th>Percentage</th><th>Submitted</th></tr></thead><tbody id="resultsRows"></tbody></table></div>
+<div class="tablewrap" style="margin-top:18px"><table><thead><tr><th>#</th><th>Student</th><th>Admission No.</th><th>Score</th><th>Percentage</th><th>Submitted</th><th>Review</th></tr></thead><tbody id="resultsRows"></tbody></table></div>
 <p class="small">CSV exports are saved to your device.</p>
 </div></section>
 </main>
@@ -438,21 +571,212 @@ $("startBtn").addEventListener("click",start);
 $("prevBtn").addEventListener("click",()=>{session.index--;saveActive(session);render()});
 $("nextBtn").addEventListener("click",()=>{session.index++;saveActive(session);render()});
 $("markBtn").addEventListener("click",()=>{const id=qNow().id;session.review=session.review.includes(id)?session.review.filter(x=>x!==id):[...session.review,id];saveActive(session);render()});
+const reviewState={record:null,filter:"all",query:"",page:1,pageSize:50,showAll:false,fromTeacher:false};
+const Q_BY_ID=Object.fromEntries(QUESTIONS.map(q=>[q.id,q]));
+function getResultCounts(result){
+ let correct=0,wrong=0,unanswered=0;
+ QUESTIONS.forEach(q=>{
+  const v=(result.responses&&result.responses[q.id])||{};
+  if(!v.selected)unanswered++;
+  else if(v.isCorrect)correct++;
+  else wrong++;
+ });
+ return {correct,wrong,unanswered};
+}
+function openReview(result,opts={}){
+ const fromTeacher=Boolean(opts.fromTeacher);
+ const counts=getResultCounts(result);
+ reviewState.record=result;
+ reviewState.filter="all";
+ reviewState.query="";
+ reviewState.page=1;
+ reviewState.showAll=false;
+ reviewState.fromTeacher=fromTeacher;
+ $("finishedTitle").textContent=fromTeacher?"Student answer review":"Quiz submitted";
+ $("finishedNote").textContent=fromTeacher?"Viewing saved response from this device.":"Your response has been saved on this device. Please inform your teacher.";
+ $("backHome").classList.toggle("hidden",fromTeacher);
+ $("backToTeacher").classList.toggle("hidden",!fromTeacher);
+ $("finishedWho").textContent=`${result.name} • Admission No. ${result.admission}`;
+ $("score").textContent=`${result.score} / ${TOTAL}`;
+ $("scoreLine").textContent=`${result.percentage}% • ${result.answered} answered • ${result.unanswered} unanswered`;
+ $("statCorrect").textContent=counts.correct;
+ $("statWrong").textContent=counts.wrong;
+ $("statUnanswered").textContent=counts.unanswered;
+ $("reviewSearch").value="";
+ const labels={all:`All (${TOTAL})`,correct:`✓ Correct (${counts.correct})`,wrong:`✗ Incorrect (${counts.wrong})`,unanswered:`— Unanswered (${counts.unanswered})`};
+ document.querySelectorAll("#reviewFilters .filter-btn").forEach(btn=>{
+  const f=btn.dataset.filter;
+  btn.textContent=labels[f]||btn.textContent;
+  const active=f==="all";
+  btn.classList.toggle("active",active);
+  btn.setAttribute("aria-pressed",String(active));
+ });
+ renderReviewList();
+ show("finished");
+}
+function renderReviewList(){
+ const result=reviewState.record;
+ if(!result)return;
+ const order=(Array.isArray(result.order)&&result.order.length===TOTAL)?result.order:QUESTIONS.map(q=>q.id);
+ const qText=reviewState.query.trim().toLowerCase();
+ const items=[];
+ order.forEach((id,idx)=>{
+  const q=Q_BY_ID[id];
+  if(!q)return;
+  const v=(result.responses&&result.responses[id])||{};
+  const chosen=v.selected||"";
+  const status=!chosen?"unanswered":(v.isCorrect?"correct":"wrong");
+  if(reviewState.filter!=="all"&&status!==reviewState.filter)return;
+  const displayNum=idx+1;
+  if(qText){
+   const hay=`${displayNum} q${displayNum} question ${q.id} ${q.question} ${q.options.map(o=>o.text).join(" ")}`.toLowerCase();
+   if(!hay.includes(qText))return;
+  }
+  items.push({q,displayNum,chosen,correct:v.correct||q.correct,status});
+ });
+ const totalFiltered=items.length;
+ const list=$("reviewList");
+ list.innerHTML="";
+ if(!totalFiltered){
+  const empty=document.createElement("div");
+  empty.className="review-empty";
+  empty.textContent="No questions match this filter.";
+  list.append(empty);
+  $("reviewShowing").textContent="Showing 0 questions";
+  $("reviewPager").classList.add("hidden");
+  $("reviewShowAllBtn").classList.add("hidden");
+  return;
+ }
+ const usePaging=!reviewState.showAll&&totalFiltered>reviewState.pageSize;
+ const totalPages=usePaging?Math.ceil(totalFiltered/reviewState.pageSize):1;
+ if(reviewState.page>totalPages)reviewState.page=totalPages;
+ if(reviewState.page<1)reviewState.page=1;
+ const startIdx=usePaging?(reviewState.page-1)*reviewState.pageSize:0;
+ const endIdx=usePaging?Math.min(totalFiltered,startIdx+reviewState.pageSize):totalFiltered;
+ const slice=items.slice(startIdx,endIdx);
+ $("reviewShowing").textContent=`Showing ${startIdx+1}–${endIdx} of ${totalFiltered} question${totalFiltered===1?"":"s"}`;
+ const showAllBtn=$("reviewShowAllBtn");
+ if(totalFiltered>reviewState.pageSize){
+  showAllBtn.classList.remove("hidden");
+  showAllBtn.textContent=reviewState.showAll?`Paginate (${reviewState.pageSize}/page)`:`Show all (${totalFiltered})`;
+ }else{
+  showAllBtn.classList.add("hidden");
+ }
+ const pager=$("reviewPager");
+ pager.classList.toggle("hidden",!usePaging);
+ if(usePaging){
+  $("reviewPageInfo").textContent=`Page ${reviewState.page} of ${totalPages}`;
+  $("reviewPrevPage").disabled=reviewState.page<=1;
+  $("reviewNextPage").disabled=reviewState.page>=totalPages;
+ }
+ const frag=document.createDocumentFragment();
+ slice.forEach(({q,displayNum,chosen,correct,status})=>{
+  const card=document.createElement("article");
+  card.className=`review-item status-${status}`;
+  const head=document.createElement("div");
+  head.className="review-head";
+  const qnum=document.createElement("span");
+  qnum.className="review-qnum";
+  qnum.textContent=`Question ${displayNum} of ${TOTAL} (ID #${q.id})`;
+  const badge=document.createElement("span");
+  badge.className=`review-badge ${status}`;
+  badge.textContent=status==="correct"?"✓ Correct":(status==="wrong"?"✗ Incorrect":"— Unanswered");
+  head.append(qnum,badge);
+  const qtitle=document.createElement("div");
+  qtitle.className="review-qtext";
+  qtitle.textContent=q.question;
+  const optsWrap=document.createElement("div");
+  optsWrap.className="review-options";
+  const optOrder=(result.optionOrder&&result.optionOrder[q.id])||["A","B","C","D"];
+  let chosenLabel="",chosenText="",correctLabel="",correctText="";
+  optOrder.forEach((value,idx)=>{
+   const opt=q.options.find(o=>o.value===value);
+   if(!opt)return;
+   const letterChar="ABCD"[idx];
+   const isCorrectOpt=opt.value===correct;
+   const isChosenOpt=chosen===opt.value;
+   if(isCorrectOpt){correctLabel=letterChar;correctText=opt.text}
+   if(isChosenOpt){chosenLabel=letterChar;chosenText=opt.text}
+   const row=document.createElement("div");
+   row.className="review-opt"+(isCorrectOpt?" is-correct-opt":(isChosenOpt?" is-wrong-opt":""));
+   const main=document.createElement("div");
+   main.className="review-opt-main";
+   const letter=document.createElement("span");
+   letter.className="letter";
+   letter.textContent=letterChar;
+   const text=document.createElement("span");
+   text.textContent=opt.text;
+   main.append(letter,text);
+   row.append(main);
+   if(isChosenOpt&&isCorrectOpt){
+    const tag=document.createElement("span");tag.className="opt-tag";tag.textContent="✓ Your answer • Correct";row.append(tag);
+   }else if(isChosenOpt&&!isCorrectOpt){
+    const tag=document.createElement("span");tag.className="opt-tag";tag.textContent="✗ Your answer";row.append(tag);
+   }else if(isCorrectOpt){
+    const tag=document.createElement("span");tag.className="opt-tag";tag.textContent="✓ Correct answer";row.append(tag);
+   }
+   optsWrap.append(row);
+  });
+  const summaryLine=document.createElement("div");
+  summaryLine.className=`review-summary-line ${status}`;
+  if(status==="correct"){
+   summaryLine.textContent=`✓ Correct — Your answer: ${chosenLabel}) ${chosenText}`;
+  }else if(status==="wrong"){
+   summaryLine.textContent=`✗ Your answer: ${chosenLabel}) ${chosenText}   •   ✓ Correct answer: ${correctLabel}) ${correctText}`;
+  }else{
+   summaryLine.textContent=`— Not answered   •   ✓ Correct answer: ${correctLabel}) ${correctText}`;
+  }
+  card.append(head,qtitle,optsWrap,summaryLine);
+  frag.append(card);
+ });
+ list.append(frag);
+}
+function setReviewFilter(filter){
+ reviewState.filter=filter;
+ reviewState.page=1;
+ document.querySelectorAll("#reviewFilters .filter-btn").forEach(b=>{
+  const active=b.dataset.filter===filter;
+  b.classList.toggle("active",active);
+  b.setAttribute("aria-pressed",String(active));
+ });
+ renderReviewList();
+}
 $("submitBtn").addEventListener("click",()=>{
  const unanswered=TOTAL-Object.keys(session.answers).length;
  if(!confirm(`Submit your quiz now? ${unanswered} question(s) are unanswered. You cannot change your answers after submission.`))return;
- const result=calculate();const records=getRecords();records.push(result);saveRecords(records);localStorage.removeItem(ACTIVE_KEY);
- $("finishedWho").textContent=`${session.name} • Admission No. ${session.admission}`;
- $("score").textContent=`${result.score} / ${TOTAL}`;$("scoreLine").textContent=`${result.percentage}% • ${result.answered} answered • ${result.unanswered} unanswered`;
- show("finished");session=null;
+ const result=calculate();
+ let saveFailed=false;
+ try{const records=getRecords();records.push(result);saveRecords(records);localStorage.removeItem(ACTIVE_KEY)}catch(err){saveFailed=true}
+ session=null;openReview(result,{fromTeacher:false});
+ if(saveFailed){$("finishedNote").textContent="Note: Browser storage is full, so this attempt could not be saved permanently, but your full answer review is shown below."}
 });
 function calculate(){
  let score=0;const responses={};
  QUESTIONS.forEach(q=>{const chosen=session.answers[q.id]||"";const correct=chosen===q.correct;if(correct)score++;responses[q.id]={selected:chosen,correct:q.correct,isCorrect:correct}});
- return {name:session.name,admission:session.admission,admissionKey:session.admissionKey,score,percentage:(score/TOTAL*100).toFixed(2),answered:Object.keys(session.answers).length,unanswered:TOTAL-Object.keys(session.answers).length,startedAt:session.startedAt,submittedAt:new Date().toISOString(),responses};
+ return {name:session.name,admission:session.admission,admissionKey:session.admissionKey,score,percentage:(score/TOTAL*100).toFixed(2),answered:Object.keys(session.answers).length,unanswered:TOTAL-Object.keys(session.answers).length,startedAt:session.startedAt,submittedAt:new Date().toISOString(),order:[...session.order],optionOrder:session.optionOrder,responses};
 }
-$("backHome").addEventListener("click",()=>{session=null;$("studentName").value="";$("admission").value="";$("loginMsg").textContent="";show("login")});
-$("teacherOpen").addEventListener("click",()=>{show("teacher");refreshTeacher()});
+$("backHome").addEventListener("click",()=>{session=null;reviewState.record=null;$("studentName").value="";$("admission").value="";$("loginMsg").textContent="";show("login")});
+$("backToTeacher").addEventListener("click",()=>{reviewState.record=null;show("teacher");refreshTeacher()});
+$("printReviewBtn").addEventListener("click",()=>{
+ const prev=reviewState.showAll;
+ if(!prev){reviewState.showAll=true;renderReviewList()}
+ window.print();
+ if(!prev){reviewState.showAll=false;renderReviewList()}
+});
+document.querySelectorAll("#reviewFilters .filter-btn").forEach(btn=>{
+ btn.addEventListener("click",()=>setReviewFilter(btn.dataset.filter));
+});
+document.querySelectorAll("[data-jump-filter]").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  setReviewFilter(btn.dataset.jumpFilter);
+  $("reviewCard").scrollIntoView({behavior:"smooth",block:"start"});
+ });
+});
+$("jumpReviewBtn").addEventListener("click",()=>$("reviewCard").scrollIntoView({behavior:"smooth",block:"start"}));
+$("reviewSearch").addEventListener("input",e=>{reviewState.query=e.target.value;reviewState.page=1;renderReviewList()});
+$("reviewShowAllBtn").addEventListener("click",()=>{reviewState.showAll=!reviewState.showAll;reviewState.page=1;renderReviewList()});
+$("reviewPrevPage").addEventListener("click",()=>{if(reviewState.page>1){reviewState.page--;renderReviewList();$("reviewCard").scrollIntoView({behavior:"smooth",block:"start"})}});
+$("reviewNextPage").addEventListener("click",()=>{reviewState.page++;renderReviewList();$("reviewCard").scrollIntoView({behavior:"smooth",block:"start"})});
 $("teacherClose").addEventListener("click",()=>show("login"));
 function refreshTeacher(){
  const r=getRecords();$("completedCount").textContent=r.length;
@@ -460,6 +784,11 @@ function refreshTeacher(){
  r.sort((a,b)=>a.submittedAt.localeCompare(b.submittedAt)).forEach((x,i)=>{
   const tr=document.createElement("tr");
   [i+1,x.name,x.admission,`${x.score}/${TOTAL}`,`${x.percentage}%`,new Date(x.submittedAt).toLocaleString()].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.append(td)});
+  const tdAct=document.createElement("td");
+  const viewBtn=document.createElement("button");
+  viewBtn.type="button";viewBtn.className="secondary table-action-btn";viewBtn.textContent="View answers";
+  viewBtn.addEventListener("click",()=>openReview(x,{fromTeacher:true}));
+  tdAct.append(viewBtn);tr.append(tdAct);
   $("resultsRows").append(tr);
  });
 }
@@ -513,9 +842,14 @@ function applyScrollFX(){
 function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(applyScrollFX)}}
 const revealObserver=("IntersectionObserver" in window)?new IntersectionObserver(entries=>{
  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in-view");revealObserver.unobserve(e.target)}})
-},{threshold:0.06,rootMargin:"0px 0px -24px 0px"}):null;
+},{threshold:0,rootMargin:"0px 0px 0px 0px"}):null;
 function observeReveals(){
  document.querySelectorAll(".card,.notice,.stat-card").forEach(el=>{
+  if(el.closest("#finished")){
+   el.classList.remove("reveal");
+   el.classList.add("in-view");
+   return;
+  }
   if(!el.closest(".hidden")){
    if(revealObserver){el.classList.add("reveal");revealObserver.observe(el)}
    else el.classList.add("in-view");
